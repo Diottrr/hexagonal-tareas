@@ -1,0 +1,39 @@
+=== 1) Listar tareas (vacio) ===
+[]-e 
+
+=== 2) Registrar tarea valida ===
+{"id":1,"titulo":"Diseñar arquitectura","descripcion":"Puertos y adaptadores","estado":"pendiente","fechaCreacion":"2026-07-17T23:43:39.110Z"}-e 
+
+=== 3) Registrar segunda tarea ===
+{"id":2,"titulo":"Escribir pruebas","descripcion":"","estado":"pendiente","fechaCreacion":"2026-07-17T23:43:39.118Z"}-e 
+
+=== 4) Tarea invalida (titulo vacio) -> debe fallar validacion de dominio ===
+{"errores":["El título es obligatorio."]}
+HTTP 400
+-e 
+
+=== 5) Consultar todas las tareas ===
+[{"id":1,"titulo":"Diseñar arquitectura","descripcion":"Puertos y adaptadores","estado":"pendiente","fechaCreacion":"2026-07-17T23:43:39.110Z"},{"id":2,"titulo":"Escribir pruebas","descripcion":"","estado":"pendiente","fechaCreacion":"2026-07-17T23:43:39.118Z"}]-e 
+
+=== 6) Consultar una tarea por id ===
+{"id":1,"titulo":"Diseñar arquitectura","descripcion":"Puertos y adaptadores","estado":"pendiente","fechaCreacion":"2026-07-17T23:43:39.110Z"}-e 
+
+=== 7) Cambiar estado tarea 1 (pendiente -> completada) ===
+{"id":1,"titulo":"Diseñar arquitectura","descripcion":"Puertos y adaptadores","estado":"completada","fechaCreacion":"2026-07-17T23:43:39.110Z"}-e 
+
+=== 8) Actualizar titulo de tarea 2 ===
+{"id":2,"titulo":"Escribir pruebas unitarias","descripcion":"","estado":"pendiente","fechaCreacion":"2026-07-17T23:43:39.118Z"}-e 
+
+=== 9) Consultar de nuevo (ver cambios) ===
+[{"id":1,"titulo":"Diseñar arquitectura","descripcion":"Puertos y adaptadores","estado":"completada","fechaCreacion":"2026-07-17T23:43:39.110Z"},{"id":2,"titulo":"Escribir pruebas unitarias","descripcion":"","estado":"pendiente","fechaCreacion":"2026-07-17T23:43:39.118Z"}]-e 
+
+=== 10) Eliminar tarea 2 ===
+HTTP 204
+-e 
+
+=== 11) Consultar tras eliminar ===
+[{"id":1,"titulo":"Diseñar arquitectura","descripcion":"Puertos y adaptadores","estado":"completada","fechaCreacion":"2026-07-17T23:43:39.110Z"}]-e 
+
+=== 12) Intentar cambiar estado de tarea inexistente (404) ===
+{"error":"No existe una tarea con id 999"}
+HTTP 404

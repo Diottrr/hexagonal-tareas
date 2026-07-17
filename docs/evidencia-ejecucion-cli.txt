@@ -1,0 +1,15 @@
+=== CLI: listar (con dato de ejemplo inicial) ===
+┌─────────┬────┬──────────────────────────┬─────────────────────┬─────────────┬────────────────────────────┐
+│ (index) │ id │ titulo                   │ descripcion         │ estado      │ fechaCreacion              │
+├─────────┼────┼──────────────────────────┼─────────────────────┼─────────────┼────────────────────────────┤
+│ 0       │ 1  │ 'Tarea de ejemplo (CLI)' │ 'Creada al iniciar' │ 'pendiente' │ '2026-07-17T23:43:47.021Z' │
+└─────────┴────┴──────────────────────────┴─────────────────────┴─────────────┴────────────────────────────┘
+-e 
+=== CLI: crear tarea ===
+Tarea creada: {
+  id: 2,
+  titulo: 'Preparar presentacion',
+  descripcion: 'Diagrama y demo',
+  estado: 'pendiente',
+  fechaCreacion: '2026-07-17T23:43:49.440Z'
+}

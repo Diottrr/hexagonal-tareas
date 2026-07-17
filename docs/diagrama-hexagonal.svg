@@ -1,0 +1,84 @@
+<svg width="820" height="620" viewBox="0 0 820 620" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <title>Arquitectura Hexagonal - Sistema de gestión de tareas</title>
+  <desc>Diagrama de puertos y adaptadores: dominio en el centro, capa de aplicación con puertos de entrada y salida, y adaptadores de entrada (REST, CLI) y salida (repositorio en memoria)</desc>
+
+  <defs>
+    <marker id="arrowh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="620" fill="#ffffff"/>
+  <text x="410" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Arquitectura Hexagonal — Gestión de Tareas</text>
+  <text x="410" y="54" text-anchor="middle" font-size="12" fill="#64748b">Puertos y Adaptadores</text>
+
+  <!-- Capa aplicacion (cuadrado exterior alrededor del hexagono) -->
+  <rect x="230" y="120" width="360" height="340" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="410" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">CAPA DE APLICACIÓN</text>
+  <text x="410" y="158" text-anchor="middle" font-size="10" fill="#6d28d9">TaskService.ts (casos de uso)</text>
+
+  <!-- Hexagono dominio -->
+  <polygon points="410,220 505,275 505,385 410,440 314.7,385 314.7,275"
+           fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="410" y="315" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">DOMINIO</text>
+  <text x="410" y="333" text-anchor="middle" font-size="11" fill="#166534">Task.ts</text>
+  <text x="410" y="349" text-anchor="middle" font-size="10" fill="#166534">Entidad + reglas</text>
+  <text x="410" y="363" text-anchor="middle" font-size="10" fill="#166534">de negocio</text>
+
+  <!-- Puertos (pequeños conectores en el borde del cuadrado de aplicacion) -->
+  <rect x="200" y="270" width="60" height="30" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="1.3"/>
+  <text x="230" y="289" text-anchor="middle" font-size="9.5" font-weight="700" fill="#713f12">Puerto</text>
+  <text x="230" y="298" text-anchor="middle" font-size="8.5" fill="#a16207">entrada</text>
+
+  <rect x="560" y="270" width="60" height="30" rx="6" fill="#fef9c3" stroke="#a16207" stroke-width="1.3"/>
+  <text x="590" y="289" text-anchor="middle" font-size="9.5" font-weight="700" fill="#713f12">Puerto</text>
+  <text x="590" y="298" text-anchor="middle" font-size="8.5" fill="#a16207">salida</text>
+
+  <line x1="260" y1="285" x2="314" y2="285" stroke="#a16207" stroke-width="1.3" marker-end="url(#arrowh)"/>
+  <line x1="505" y1="285" x2="560" y2="285" stroke="#a16207" stroke-width="1.3" marker-end="url(#arrowh)"/>
+
+  <text x="230" y="315" text-anchor="middle" font-size="9" fill="#64748b">TaskUseCases.ts</text>
+  <text x="590" y="315" text-anchor="middle" font-size="9" fill="#64748b">TaskRepository.ts</text>
+
+  <!-- Adaptadores de entrada (izquierda) -->
+  <rect x="20" y="180" width="150" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="95" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Adaptador REST</text>
+  <text x="95" y="220" text-anchor="middle" font-size="10" fill="#1d4ed8">TaskController.ts</text>
+  <text x="95" y="233" text-anchor="middle" font-size="9" fill="#3730a3">(Express)</text>
+
+  <rect x="20" y="330" width="150" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="95" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Adaptador CLI</text>
+  <text x="95" y="370" text-anchor="middle" font-size="10" fill="#1d4ed8">cliAdapter.ts</text>
+  <text x="95" y="383" text-anchor="middle" font-size="9" fill="#3730a3">(consola)</text>
+
+  <line x1="170" y1="220" x2="228" y2="270" stroke="#475569" stroke-width="1.3" marker-end="url(#arrowh)"/>
+  <line x1="170" y1="360" x2="228" y2="300" stroke="#475569" stroke-width="1.3" marker-end="url(#arrowh)"/>
+
+  <!-- Adaptador de salida (derecha) -->
+  <rect x="650" y="255" width="150" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6"/>
+  <text x="725" y="280" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">Adaptador Persistencia</text>
+  <text x="725" y="296" text-anchor="middle" font-size="10" fill="#9a3412">InMemoryTaskRepository.ts</text>
+  <text x="725" y="311" text-anchor="middle" font-size="9" fill="#9a3412">(reemplazable por BD real)</text>
+
+  <line x1="620" y1="285" x2="648" y2="290" stroke="#475569" stroke-width="1.3" marker-end="url(#arrowh)"/>
+
+  <!-- Leyenda de direccion -->
+  <text x="95" y="270" text-anchor="middle" font-size="9" fill="#64748b">usa</text>
+  <text x="95" y="325" text-anchor="middle" font-size="9" fill="#64748b">usa</text>
+
+  <!-- Externos que disparan los adaptadores de entrada -->
+  <rect x="20" y="90" width="150" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="95" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Cliente HTTP / Postman</text>
+  <line x1="95" y1="130" x2="95" y2="178" stroke="#475569" stroke-width="1.3" marker-end="url(#arrowh)"/>
+
+  <rect x="20" y="440" width="150" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <text x="95" y="465" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Terminal / npm run cli</text>
+  <line x1="95" y1="440" x2="95" y2="392" stroke="#475569" stroke-width="1.3" marker-end="url(#arrowh)"/>
+
+  <!-- Nota inferior -->
+  <rect x="140" y="500" width="540" height="90" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="410" y="524" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Regla de dependencia</text>
+  <text x="410" y="544" text-anchor="middle" font-size="10.5" fill="#475569">Los adaptadores dependen de los puertos (interfaces).</text>
+  <text x="410" y="561" text-anchor="middle" font-size="10.5" fill="#475569">El dominio y la aplicación NUNCA dependen de un adaptador concreto</text>
+  <text x="410" y="578" text-anchor="middle" font-size="10.5" fill="#475569">(ni de Express, ni de la base de datos, ni del framework).</text>
+</svg>

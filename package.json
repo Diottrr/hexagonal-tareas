@@ -1,0 +1,25 @@
+{
+  "name": "hexagonal-tareas",
+  "version": "1.0.0",
+  "description": "Sistema de gestion de tareas - Arquitectura Hexagonal (Puertos y Adaptadores)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "cli": "ts-node src/infrastructure/adapters/in/cli/cliAdapter.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "ts-node": "^10.9.2",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.12"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
